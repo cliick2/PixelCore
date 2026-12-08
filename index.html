@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelCore | How Digital Images Work</title>
+<meta name="description" content="PixelCore explains pixels, RGB colour, resolution and image file formats with simple interactive tools.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<!-- Paste your Google tag / AdSense script here -->
+<style>
+:root{--bg:#17132b;--panel:#241e42;--pink:#ff4fa3;--cyan:#4fe0ff;--yellow:#ffe45c;--text:#f2efff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Rubik,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+h1,h2,h3,.logo{font-family:'Chakra Petch',Arial,sans-serif;line-height:1.2}
+.w{max-width:1080px;margin:auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:18px;padding-bottom:18px}
+.logo{font-size:1.5rem;font-weight:700}
+nav a{color:var(--cyan);margin-right:18px;text-decoration:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+section{padding:58px 0}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);margin-bottom:16px}
+h2{font-size:clamp(1.7rem,3.5vw,2.6rem);color:var(--yellow);margin-bottom:16px}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;background:var(--panel);padding:10px;border-radius:10px;max-width:420px;width:100%;justify-self:center}
+#grid button{aspect-ratio:1;border:0;background:#fff;cursor:pointer}
+.pal{margin-top:20px}
+.pal button{width:38px;height:38px;border:3px solid transparent;border-radius:6px;margin-right:8px;cursor:pointer}
+.pal button[aria-pressed=true]{border-color:#fff}
+.panel{background:var(--panel);border-radius:14px;padding:26px}
+input[type=range]{width:100%;margin-bottom:14px}
+#swatch{height:240px;border-radius:14px;display:flex;align-items:end;padding:16px}
+#hex{background:#000;padding:4px 12px;border-radius:6px;font-family:Consolas,monospace}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:14px;border-bottom:2px solid #3b3366}
+th{color:var(--cyan)}
+.scroll{overflow-x:auto}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.three div{background:var(--panel);padding:24px;border-top:8px solid var(--pink)}
+.disc{border:2px solid var(--cyan);border-radius:14px;padding:28px}
+.ad{text-align:center;margin:22px auto;padding:0 16px}
+footer{background:#0f0c1e;padding:36px 0}
+footer a,.disc a{color:var(--pink);margin-right:20px}
+@media(max-width:760px){.two,.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav class="w">
+  <div class="logo">▚ PixelCore</div>
+  <div><a href="#colour">Colour</a><a href="#size">Resolution</a><a href="#formats">File types</a></div>
+</nav>
+
+<header>
+<div class="w two" style="padding-top:36px;padding-bottom:50px">
+  <div>
+    <h1>Every picture on your screen is a grid of tiny squares.</h1>
+    <p>PixelCore explains how those squares become photos, icons and art. Pick a colour and paint your own.</p>
+    <div class="pal" aria-label="Colour choices">
+      <button aria-pressed="true" aria-label="Pink" style="background:#ff4fa3"></button><button aria-pressed="false" aria-label="Cyan" style="background:#4fe0ff"></button><button aria-pressed="false" aria-label="Yellow" style="background:#ffe45c"></button><button aria-pressed="false" aria-label="Black" style="background:#17132b"></button><button aria-pressed="false" aria-label="White" style="background:#ffffff"></button>
+    </div>
+  </div>
+  <div id="grid" aria-label="Pixel drawing board"></div>
+</div>
+</header>
+
+<div class="ad"><!-- Ad slot 1: paste ad code here --></div>
+
+<section id="colour">
+<div class="w">
+  <h2>Mix a colour from light</h2>
+  <p style="margin-bottom:22px">Screens combine red, green and blue light. Each usually has a value from 0 to 255, giving over 16 million combinations.</p>
+  <div class="two">
+    <div class="panel">
+      <label>Red<input type="range" max="255" value="255"></label>
+      <label>Green<input type="range" max="255" value="120"></label>
+      <label>Blue<input type="range" max="255" value="80"></label>
+    </div>
+    <div id="swatch"><span id="hex"></span></div>
+  </div>
+</div>
+</section>
+
+<div class="ad"><!-- Ad slot 2: paste ad code here --></div>
+
+<section id="size">
+<div class="w">
+  <h2>Resolution in plain words</h2>
+  <div class="three">
+    <div><h3>1280 × 720</h3><p>Known as HD, with about 0.9 million pixels.</p></div>
+    <div><h3>1920 × 1080</h3><p>Known as Full HD, with about 2.1 million pixels.</p></div>
+    <div><h3>3840 × 2160</h3><p>Often called 4K UHD, with about 8.3 million pixels.</p></div>
+  </div>
+  <p style="margin-top:20px">Stretching a small image cannot bring back detail that was never captured, so it may look soft or blocky.</p>
+</div>
+</section>
+
+<section id="formats">
+<div class="w">
+  <h2>Which file type should you use?</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>Format</th><th>Good for</th><th>Remember</th></tr>
+    <tr><td>JPEG</td><td>Photographs</td><td>Small files, but some detail is lost</td></tr>
+    <tr><td>PNG</td><td>Screenshots and logos</td><td>Lossless and supports transparency</td></tr>
+    <tr><td>SVG</td><td>Icons and simple drawings</td><td>Made of shapes, so it scales sharply</td></tr>
+    <tr><td>GIF</td><td>Short, simple animations</td><td>Limited to 256 colours per frame</td></tr>
+    <tr><td>WebP</td><td>Images on websites</td><td>Often smaller than JPEG or PNG</td></tr>
+  </table>
+  </div>
+</div>
+</section>
+
+<div class="ad"><!-- Ad slot 3: paste ad code here --></div>
+
+<section>
+<div class="w disc">
+  <h2>Disclaimer</h2>
+  <p>PixelCore is for general education only. Results depend on your screen, software and file settings. The drawing board is a demonstration and does not save your work. Format names belong to their respective owners, with no affiliation implied. This page may show third-party ads, including ads from Google, which may use cookies. See our <a href="privacy.html">Privacy Policy</a>.</p>
+</div>
+</section>
+
+<footer>
+<div class="w">
+  <p><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></p>
+  <p>© 2026 PixelCore. All rights reserved.</p>
+</div>
+</footer>
+
+<script>
+var colour='#ff4fa3',g=document.getElementById('grid'),pal=document.querySelectorAll('.pal button');
+pal.forEach(function(p){p.onclick=function(){
+  colour=p.style.backgroundColor;
+  pal.forEach(function(o){o.setAttribute('aria-pressed',o===p)});
+}});
+for(var i=0;i<100;i++){
+  var c=document.createElement('button');
+  c.setAttribute('aria-label','Pixel '+(i+1));
+  c.onclick=function(){this.style.background=colour};
+  g.appendChild(c);
+}
+var r=document.querySelectorAll('input[type=range]');
+function mix(){
+  var h='#'+Array.from(r).map(function(x){return Number(x.value).toString(16).padStart(2,'0')}).join('');
+  document.getElementById('swatch').style.background=h;
+  document.getElementById('hex').textContent=h.toUpperCase();
+}
+r.forEach(function(x){x.oninput=mix});mix();
+</script>
+</body>
+</html>
